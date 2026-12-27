@@ -297,6 +297,10 @@
             box-shadow: var(--hover-shadow);
         }
 
+        /* ROLE COLORS */
+        .node.director { border-left-color: #6c3483; }
+        .node.opsmanager { border-left-color: #2874a6; }
+        .node.brandmanager { border-left-color: #1abc9c; }
         .node.supervisor { border-left-color: #c0392b; }
         .node.chef { border-left-color: #e67e22; }
         .node.barista { border-left-color: #16a085; }
@@ -678,7 +682,11 @@
         <div class="form-group">
             <label>Position</label>
             <select id="empPosition">
-                <option value="Supervisor">Supervisor</option>
+                <option value="Operations Director">Operations Director</option>
+                <option value="Operations Manager">Operations Manager</option>
+                <option value="Brand Manager">Brand Manager</option>
+                <option value="Senior Supervisor">Senior Supervisor</option>
+                <option value="Assistant Supervisor">Assistant Supervisor</option>
                 <option value="DCDP">DCDP</option>
                 <option value="COMMI 2">COMMI 2</option>
                 <option value="Barista">Barista</option>
@@ -718,7 +726,11 @@
         <div class="form-group">
             <label>Position</label>
             <select id="editPosition">
-                <option value="Supervisor">Supervisor</option>
+                <option value="Operations Director">Operations Director</option>
+                <option value="Operations Manager">Operations Manager</option>
+                <option value="Brand Manager">Brand Manager</option>
+                <option value="Senior Supervisor">Senior Supervisor</option>
+                <option value="Assistant Supervisor">Assistant Supervisor</option>
                 <option value="DCDP">DCDP</option>
                 <option value="COMMI 2">COMMI 2</option>
                 <option value="Barista">Barista</option>
@@ -773,25 +785,11 @@
         document.title = clean + ' · Org Tree';
     }
 
-    // Save on blur
     storeNameEl.addEventListener('blur', () => {
-        // Grab text content (excluding the icon)
-        let text = '';
-        storeNameEl.childNodes.forEach(node => {
-            if (node.nodeType === Node.TEXT_NODE) {
-                text += node.textContent;
-            } else if (node.nodeType === Node.ELEMENT_NODE && node.id !== 'storeNameText' && !node.classList.contains('edit-hint-icon')) {
-                text += node.textContent;
-            }
-        });
-        // Use the span's text if available
-        const current = storeNameText.textContent.trim();
-        // Actually, since contenteditable edits the inner span, we read from it
         const newName = storeNameText.textContent.trim() || DEFAULT_STORE_NAME;
         saveStoreName(newName);
     });
 
-    // Save on Enter key (prevent new line)
     storeNameEl.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') {
             e.preventDefault();
@@ -799,34 +797,47 @@
         }
     });
 
-    // Initial load
     loadStoreName();
 
     // ============================================================
     // 2. INITIAL EMPLOYEES
+    //    NOTE: positions updated to the new hierarchy.
+    //    (Adjust names/contacts/roles below as needed.)
     // ============================================================
     const initialEmployees = [
-        { id: 'emp-1', name: 'Joana Marie Pasacasio', position: 'Supervisor', contact: '71608408', photo: null },
-        { id: 'emp-2', name: 'Mueen UI Islam', position: 'Supervisor', contact: '71077628', photo: null },
-        { id: 'emp-3', name: 'Nasrin Jiffry Nisardeen', position: 'DCDP', contact: '31616541', photo: null },
-        { id: 'emp-4', name: 'Muhammad Asli Hussain', position: 'COMMI 2', contact: '74488379', photo: null },
-        { id: 'emp-5', name: 'Mohammed Ameer Ali Althaf Ahmed', position: 'COMMI 2', contact: '30085661', photo: null },
-        { id: 'emp-6', name: 'MD Atabul Siddique', position: 'Barista', contact: '30839530', photo: null },
-        { id: 'emp-7', name: 'Kanengen Kajuju Faith', position: 'Barista', contact: '74717244', photo: null },
-        { id: 'emp-8', name: 'Margaret Wambui', position: 'Barista', contact: '66696832', photo: null },
-        { id: 'emp-9', name: 'Krishna Chaudhary', position: 'Barista', contact: '33658414', photo: null },
-        { id: 'emp-10', name: 'Golam Sarwar Arman', position: 'Barista', contact: '74044370', photo: null },
-        { id: 'emp-11', name: 'Sonam Tshering', position: 'Waiter', contact: '30804806', photo: null },
-        { id: 'emp-12', name: 'Manil Baraily', position: 'Waiter', contact: '72183474', photo: null },
-        { id: 'emp-13', name: 'Mary Ann Salmorin Pablo', position: 'Waitress', contact: '50506407', photo: null },
-        { id: 'emp-14', name: 'Faith Jemutai', position: 'Waitress', contact: '66052524', photo: null },
-        { id: 'emp-15', name: 'Uden Tshering', position: 'Waitress', contact: '30549508', photo: null },
-        { id: 'emp-16', name: 'Parmila Jariee', position: 'Waitress', contact: '71713550', photo: null },
-        { id: 'emp-17', name: 'Parmila Darjee', position: 'Waitress', contact: '71713550', photo: null },
+        // ---- Leadership ----
+        { id: 'emp-1', name: 'Operations Director', position: 'Operations Director', contact: '00000001', photo: null },
+        { id: 'emp-2', name: 'Operations Manager', position: 'Operations Manager', contact: '00000002', photo: null },
+        { id: 'emp-3', name: 'Brand Manager', position: 'Brand Manager', contact: '00000003', photo: null },
+
+        // ---- Supervisors (one Senior, one Assistant) ----
+        { id: 'emp-4', name: 'Joana Marie Pasacasio', position: 'Senior Supervisor', contact: '71608408', photo: null },
+        { id: 'emp-5', name: 'Mueen UI Islam', position: 'Assistant Supervisor', contact: '71077628', photo: null },
+
+        // ---- Kitchen ----
+        { id: 'emp-6', name: 'Nasrin Jiffry Nisardeen', position: 'DCDP', contact: '31616541', photo: null },
+        { id: 'emp-7', name: 'Muhammad Asli Hussain', position: 'COMMI 2', contact: '74488379', photo: null },
+        { id: 'emp-8', name: 'Mohammed Ameer Ali Althaf Ahmed', position: 'COMMI 2', contact: '30085661', photo: null },
+
+        // ---- Baristas ----
+        { id: 'emp-9', name: 'MD Atabul Siddique', position: 'Barista', contact: '30839530', photo: null },
+        { id: 'emp-10', name: 'Kanengen Kajuju Faith', position: 'Barista', contact: '74717244', photo: null },
+        { id: 'emp-11', name: 'Margaret Wambui', position: 'Barista', contact: '66696832', photo: null },
+        { id: 'emp-12', name: 'Krishna Chaudhary', position: 'Barista', contact: '33658414', photo: null },
+        { id: 'emp-13', name: 'Golam Sarwar Arman', position: 'Barista', contact: '74044370', photo: null },
+
+        // ---- Service ----
+        { id: 'emp-14', name: 'Sonam Tshering', position: 'Waiter', contact: '30804806', photo: null },
+        { id: 'emp-15', name: 'Manil Baraily', position: 'Waiter', contact: '72183474', photo: null },
+        { id: 'emp-16', name: 'Mary Ann Salmorin Pablo', position: 'Waitress', contact: '50506407', photo: null },
+        { id: 'emp-17', name: 'Faith Jemutai', position: 'Waitress', contact: '66052524', photo: null },
+        { id: 'emp-18', name: 'Uden Tshering', position: 'Waitress', contact: '30549508', photo: null },
+        { id: 'emp-19', name: 'Parmila Jariee', position: 'Waitress', contact: '71713550', photo: null },
+        { id: 'emp-20', name: 'Parmila Darjee', position: 'Waitress', contact: '71713550', photo: null },
     ];
 
     let employees = [...initialEmployees];
-    let nextId = 18;
+    let nextId = 21;
 
     const orgTree = document.getElementById('orgTree');
     const employeeCountSpan = document.getElementById('employeeCount');
@@ -889,6 +900,9 @@
     // ============================================================
     function getRoleClass(position) {
         const pos = position.toLowerCase();
+        if (pos.includes('director')) return 'director';
+        if (pos.includes('operations manager')) return 'opsmanager';
+        if (pos.includes('brand manager')) return 'brandmanager';
         if (pos.includes('supervisor')) return 'supervisor';
         if (pos.includes('dcdp') || pos.includes('chef')) return 'chef';
         if (pos.includes('commi')) return 'commi';
@@ -900,24 +914,57 @@
 
     // ============================================================
     // 5. RENDER TREE
+    //    LEVEL ORDER:
+    //      1. Operations Director
+    //      2. Operations Manager
+    //      3. Brand Manager
+    //      4. Supervisors (Senior + Assistant)
+    //      5. Kitchen (DCDP + COMMI)
+    //      6. Baristas
+    //      7. Service (Waiters + Waitresses)
     // ============================================================
     function renderTree() {
         const groups = {
-            supervisor: [], chef: [], commi: [], barista: [], waiter: [], waitress: [],
+            director: [],
+            opsmanager: [],
+            brandmanager: [],
+            supervisor: [],
+            chef: [],
+            commi: [],
+            barista: [],
+            waiter: [],
+            waitress: [],
         };
 
         employees.forEach(emp => {
             const pos = emp.position.toLowerCase();
-            if (pos.includes('supervisor')) groups.supervisor.push(emp);
-            else if (pos.includes('dcdp') || pos.includes('chef')) groups.chef.push(emp);
-            else if (pos.includes('commi')) groups.commi.push(emp);
-            else if (pos.includes('barista')) groups.barista.push(emp);
-            else if (pos.includes('waitress')) groups.waitress.push(emp);
-            else if (pos.includes('waiter')) groups.waiter.push(emp);
-            else groups.waiter.push(emp);
+            if (pos.includes('operations director') || pos.includes('director')) {
+                groups.director.push(emp);
+            } else if (pos.includes('operations manager')) {
+                groups.opsmanager.push(emp);
+            } else if (pos.includes('brand manager')) {
+                groups.brandmanager.push(emp);
+            } else if (pos.includes('supervisor')) {
+                groups.supervisor.push(emp);
+            } else if (pos.includes('dcdp') || pos.includes('chef')) {
+                groups.chef.push(emp);
+            } else if (pos.includes('commi')) {
+                groups.commi.push(emp);
+            } else if (pos.includes('barista')) {
+                groups.barista.push(emp);
+            } else if (pos.includes('waitress')) {
+                groups.waitress.push(emp);
+            } else if (pos.includes('waiter')) {
+                groups.waiter.push(emp);
+            } else {
+                groups.waiter.push(emp);
+            }
         });
 
         const levels = [];
+        if (groups.director.length) levels.push(groups.director);
+        if (groups.opsmanager.length) levels.push(groups.opsmanager);
+        if (groups.brandmanager.length) levels.push(groups.brandmanager);
         if (groups.supervisor.length) levels.push(groups.supervisor);
         const kitchen = [...groups.chef, ...groups.commi];
         if (kitchen.length) levels.push(kitchen);
@@ -985,7 +1032,7 @@
     addEmployeeBtn.addEventListener('click', () => {
         addTempPhoto = null;
         empName.value = '';
-        empPosition.value = 'Supervisor';
+        empPosition.value = 'Operations Director';
         empContact.value = '';
         addPhotoPreview.innerHTML = '<i class="fas fa-user"></i>';
         removeAddPhotoBtn.style.display = 'none';

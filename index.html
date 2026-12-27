@@ -3,13 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WRAP&GO · West Walk · Org Tree (editable)</title>
-    <!-- Font Awesome for icons -->
+    <title>Org Tree · Editable Store Name</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- html2pdf for PDF export -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <style>
-        /* ---------- CSS VARIABLES (LIGHT / DARK) ---------- */
         :root {
             --bg-body: linear-gradient(145deg, #f4f7fc 0%, #e9eef4 100%);
             --bg-wrapper: rgba(255, 255, 255, 0.7);
@@ -25,13 +22,10 @@
             --contact-border: #cddbe8;
             --avatar-bg: linear-gradient(135deg, #f0f4fa, #d9e2ec);
             --connector-color: #b0c4de;
-            --tier-text: #5d6e80;
             --footer-border: #b8c9db;
             --footer-text: #6c7a8a;
             --node-border-left: #2c3e50;
             --hover-shadow: 0 16px 28px rgba(0, 30, 50, 0.18);
-            --input-bg: #ffffff;
-            --input-border: #cddbe8;
             --btn-bg: #1e2a3a;
             --btn-text: #ffffff;
             --btn-hover: #2c3e50;
@@ -41,6 +35,7 @@
             --modal-input-bg: #f8fafd;
             --modal-border: #cddbe8;
             --photo-border: #ffffff;
+            --edit-highlight: #e67e22;
         }
 
         body.dark {
@@ -58,13 +53,10 @@
             --contact-border: #3a4658;
             --avatar-bg: linear-gradient(135deg, #2a3342, #1e2532);
             --connector-color: #4a5a70;
-            --tier-text: #8a9bb0;
             --footer-border: #3a4658;
             --footer-text: #8a9bb0;
             --node-border-left: #6c7a8a;
             --hover-shadow: 0 16px 28px rgba(0, 0, 0, 0.7);
-            --input-bg: #252b36;
-            --input-border: #3a4658;
             --btn-bg: #4a5a70;
             --btn-text: #ecf0f3;
             --btn-hover: #5d6e80;
@@ -74,6 +66,7 @@
             --modal-input-bg: #1e2430;
             --modal-border: #3a4658;
             --photo-border: #3a4658;
+            --edit-highlight: #f39c12;
         }
 
         * {
@@ -118,6 +111,13 @@
             gap: 1rem;
         }
 
+        .header-title-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
         .header h1 {
             font-size: 2rem;
             font-weight: 600;
@@ -127,11 +127,54 @@
             align-items: center;
             gap: 0.75rem;
             transition: color 0.3s ease;
+            margin: 0;
         }
 
         .header h1 i {
             color: #e67e22;
             font-size: 2rem;
+        }
+
+        /* ---------- EDITABLE STORE NAME ---------- */
+        .editable-store-name {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            background: transparent;
+            border: 2px dashed transparent;
+            border-radius: 0.6rem;
+            padding: 0.1rem 0.5rem;
+            cursor: pointer;
+            transition: border-color 0.2s ease, background 0.2s ease;
+            line-height: 1.2;
+            max-width: 100%;
+            word-break: break-word;
+        }
+
+        .editable-store-name:hover {
+            border-color: var(--edit-highlight);
+            background: rgba(230, 126, 34, 0.08);
+        }
+
+        .editable-store-name:focus {
+            outline: none;
+            border-color: var(--edit-highlight);
+            background: rgba(230, 126, 34, 0.12);
+        }
+
+        .editable-store-name .edit-hint-icon {
+            font-size: 0.9rem;
+            color: var(--edit-highlight);
+            opacity: 0.6;
+            transition: opacity 0.2s ease;
+        }
+
+        .editable-store-name:hover .edit-hint-icon,
+        .editable-store-name:focus .edit-hint-icon {
+            opacity: 1;
         }
 
         .header-actions {
@@ -194,14 +237,6 @@
         .btn-sm {
             padding: 0.4rem 0.9rem;
             font-size: 0.75rem;
-        }
-
-        .btn-icon {
-            padding: 0.45rem;
-            border-radius: 50%;
-            width: 2.2rem;
-            height: 2.2rem;
-            justify-content: center;
         }
 
         /* ---------- ORG TREE ---------- */
@@ -292,14 +327,6 @@
             height: 100%;
             object-fit: cover;
             display: block;
-        }
-
-        .node .avatar .avatar-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
         }
 
         .node .name {
@@ -397,7 +424,7 @@
             background: #e74c3c;
         }
 
-        /* ---------- PHOTO UPLOAD INDICATOR ---------- */
+        /* ---------- PHOTO BADGE ---------- */
         .node .photo-badge {
             position: absolute;
             bottom: 8px;
@@ -440,7 +467,7 @@
             color: #e67e22;
         }
 
-        /* ---------- MODAL (ADD EMPLOYEE) ---------- */
+        /* ---------- MODAL ---------- */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -539,7 +566,6 @@
             background: var(--contact-border);
         }
 
-        /* ---------- PHOTO PREVIEW IN MODAL ---------- */
         .photo-preview {
             width: 80px;
             height: 80px;
@@ -586,6 +612,7 @@
             .board-wrapper { padding: 1.5rem 0.8rem; }
             .header h1 { font-size: 1.3rem; }
             .header h1 i { font-size: 1.5rem; }
+            .editable-store-name { font-size: 1.3rem; }
             .node { min-width: 160px; padding: 1rem 0.8rem; }
             .tree-level { gap: 1rem; }
             .header-actions { width: 100%; justify-content: flex-start; }
@@ -597,27 +624,24 @@
             .node .contact { font-size: 0.65rem; }
         }
 
-        /* ---------- SCROLLBAR STYLING ---------- */
-        .org-tree::-webkit-scrollbar {
-            height: 6px;
-        }
-        .org-tree::-webkit-scrollbar-track {
-            background: var(--contact-bg);
-            border-radius: 3px;
-        }
-        .org-tree::-webkit-scrollbar-thumb {
-            background: var(--connector-color);
-            border-radius: 3px;
-        }
+        .org-tree::-webkit-scrollbar { height: 6px; }
+        .org-tree::-webkit-scrollbar-track { background: var(--contact-bg); border-radius: 3px; }
+        .org-tree::-webkit-scrollbar-thumb { background: var(--connector-color); border-radius: 3px; }
     </style>
 </head>
 <body>
 <div class="board-wrapper" id="boardWrapper">
     <div class="header">
-        <h1>
-            <i class="fas fa-sitemap"></i> 
-            WRAP&GO · WEST WALK
-        </h1>
+        <div class="header-title-group">
+            <h1>
+                <i class="fas fa-sitemap"></i>
+            </h1>
+            <!-- EDITABLE STORE NAME -->
+            <span class="editable-store-name" id="storeName" contenteditable="true" spellcheck="false" title="Click to edit store name">
+                <span id="storeNameText">WRAP&GO · WEST WALK</span>
+                <i class="fas fa-pen edit-hint-icon"></i>
+            </span>
+        </div>
         <div class="header-actions">
             <div class="badge">
                 <i class="fas fa-users"></i> EMPLOYEE DIRECTORY
@@ -634,18 +658,16 @@
         </div>
     </div>
 
-    <div class="org-tree" id="orgTree">
-        <!-- TREE LEVELS WILL BE GENERATED BY JS -->
-    </div>
+    <div class="org-tree" id="orgTree"></div>
 
     <div class="footer-note">
         <span><i class="fas fa-check-circle"></i> <span id="employeeCount">0</span> employees</span>
         <span><i class="fas fa-sitemap"></i> Hierarchical layout</span>
-        <span><i class="fas fa-mug-hot"></i> West Walk · 2026</span>
+        <span><i class="fas fa-mug-hot"></i> <span id="footerStoreName">WRAP&GO · WEST WALK</span> · 2026</span>
     </div>
 </div>
 
-<!-- ===== ADD EMPLOYEE MODAL ===== -->
+<!-- ADD MODAL -->
 <div class="modal-overlay" id="addModal">
     <div class="modal-content">
         <h2><i class="fas fa-user-plus"></i> Add Employee</h2>
@@ -670,16 +692,10 @@
         </div>
         <div class="form-group">
             <label>Photo (optional)</label>
-            <div class="photo-preview" id="addPhotoPreview">
-                <i class="fas fa-user"></i>
-            </div>
+            <div class="photo-preview" id="addPhotoPreview"><i class="fas fa-user"></i></div>
             <div class="photo-upload-row">
-                <button class="btn btn-sm btn-secondary" id="addPhotoBtn">
-                    <i class="fas fa-camera"></i> Choose Photo
-                </button>
-                <button class="btn btn-sm btn-secondary" id="removeAddPhotoBtn" style="display:none;">
-                    <i class="fas fa-times"></i> Remove
-                </button>
+                <button class="btn btn-sm btn-secondary" id="addPhotoBtn"><i class="fas fa-camera"></i> Choose Photo</button>
+                <button class="btn btn-sm btn-secondary" id="removeAddPhotoBtn" style="display:none;"><i class="fas fa-times"></i> Remove</button>
                 <input type="file" id="addPhotoInput" accept="image/*" class="file-input-hidden">
             </div>
         </div>
@@ -690,7 +706,7 @@
     </div>
 </div>
 
-<!-- ===== EDIT EMPLOYEE MODAL ===== -->
+<!-- EDIT MODAL -->
 <div class="modal-overlay" id="editModal">
     <div class="modal-content">
         <h2><i class="fas fa-user-edit"></i> Edit Employee</h2>
@@ -716,16 +732,10 @@
         </div>
         <div class="form-group">
             <label>Photo</label>
-            <div class="photo-preview" id="editPhotoPreview">
-                <i class="fas fa-user"></i>
-            </div>
+            <div class="photo-preview" id="editPhotoPreview"><i class="fas fa-user"></i></div>
             <div class="photo-upload-row">
-                <button class="btn btn-sm btn-secondary" id="editPhotoBtn">
-                    <i class="fas fa-camera"></i> Change Photo
-                </button>
-                <button class="btn btn-sm btn-secondary" id="removeEditPhotoBtn" style="display:none;">
-                    <i class="fas fa-times"></i> Remove
-                </button>
+                <button class="btn btn-sm btn-secondary" id="editPhotoBtn"><i class="fas fa-camera"></i> Change Photo</button>
+                <button class="btn btn-sm btn-secondary" id="removeEditPhotoBtn" style="display:none;"><i class="fas fa-times"></i> Remove</button>
                 <input type="file" id="editPhotoInput" accept="image/*" class="file-input-hidden">
             </div>
         </div>
@@ -738,26 +748,76 @@
 
 <script>
     // ============================================================
-    // 1. INITIAL DATA (from both sheets, deduplicated sensibly)
+    // 1. STORE NAME — EDITABLE + PERSISTENT
+    // ============================================================
+    const DEFAULT_STORE_NAME = 'WRAP&GO · WEST WALK';
+    const STORE_NAME_KEY = 'wrapgo-store-name';
+
+    const storeNameEl = document.getElementById('storeName');
+    const storeNameText = document.getElementById('storeNameText');
+    const footerStoreName = document.getElementById('footerStoreName');
+
+    function loadStoreName() {
+        const saved = localStorage.getItem(STORE_NAME_KEY);
+        const name = saved || DEFAULT_STORE_NAME;
+        storeNameText.textContent = name;
+        footerStoreName.textContent = name;
+        document.title = name + ' · Org Tree';
+    }
+
+    function saveStoreName(name) {
+        const clean = name.trim() || DEFAULT_STORE_NAME;
+        localStorage.setItem(STORE_NAME_KEY, clean);
+        storeNameText.textContent = clean;
+        footerStoreName.textContent = clean;
+        document.title = clean + ' · Org Tree';
+    }
+
+    // Save on blur
+    storeNameEl.addEventListener('blur', () => {
+        // Grab text content (excluding the icon)
+        let text = '';
+        storeNameEl.childNodes.forEach(node => {
+            if (node.nodeType === Node.TEXT_NODE) {
+                text += node.textContent;
+            } else if (node.nodeType === Node.ELEMENT_NODE && node.id !== 'storeNameText' && !node.classList.contains('edit-hint-icon')) {
+                text += node.textContent;
+            }
+        });
+        // Use the span's text if available
+        const current = storeNameText.textContent.trim();
+        // Actually, since contenteditable edits the inner span, we read from it
+        const newName = storeNameText.textContent.trim() || DEFAULT_STORE_NAME;
+        saveStoreName(newName);
+    });
+
+    // Save on Enter key (prevent new line)
+    storeNameEl.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            storeNameEl.blur();
+        }
+    });
+
+    // Initial load
+    loadStoreName();
+
+    // ============================================================
+    // 2. INITIAL EMPLOYEES
     // ============================================================
     const initialEmployees = [
-        // Supervisors
         { id: 'emp-1', name: 'Joana Marie Pasacasio', position: 'Supervisor', contact: '71608408', photo: null },
         { id: 'emp-2', name: 'Mueen UI Islam', position: 'Supervisor', contact: '71077628', photo: null },
-        // Kitchen / Commis / DCDP
         { id: 'emp-3', name: 'Nasrin Jiffry Nisardeen', position: 'DCDP', contact: '31616541', photo: null },
         { id: 'emp-4', name: 'Muhammad Asli Hussain', position: 'COMMI 2', contact: '74488379', photo: null },
         { id: 'emp-5', name: 'Mohammed Ameer Ali Althaf Ahmed', position: 'COMMI 2', contact: '30085661', photo: null },
-        // Baristas
         { id: 'emp-6', name: 'MD Atabul Siddique', position: 'Barista', contact: '30839530', photo: null },
         { id: 'emp-7', name: 'Kanengen Kajuju Faith', position: 'Barista', contact: '74717244', photo: null },
         { id: 'emp-8', name: 'Margaret Wambui', position: 'Barista', contact: '66696832', photo: null },
         { id: 'emp-9', name: 'Krishna Chaudhary', position: 'Barista', contact: '33658414', photo: null },
         { id: 'emp-10', name: 'Golam Sarwar Arman', position: 'Barista', contact: '74044370', photo: null },
-        // Waiters
         { id: 'emp-11', name: 'Sonam Tshering', position: 'Waiter', contact: '30804806', photo: null },
         { id: 'emp-12', name: 'Manil Baraily', position: 'Waiter', contact: '72183474', photo: null },
-        // Waitresses
         { id: 'emp-13', name: 'Mary Ann Salmorin Pablo', position: 'Waitress', contact: '50506407', photo: null },
         { id: 'emp-14', name: 'Faith Jemutai', position: 'Waitress', contact: '66052524', photo: null },
         { id: 'emp-15', name: 'Uden Tshering', position: 'Waitress', contact: '30549508', photo: null },
@@ -765,23 +825,15 @@
         { id: 'emp-17', name: 'Parmila Darjee', position: 'Waitress', contact: '71713550', photo: null },
     ];
 
-    // ============================================================
-    // 2. STATE
-    // ============================================================
     let employees = [...initialEmployees];
     let nextId = 18;
 
-    // ============================================================
-    // 3. DOM REFERENCES
-    // ============================================================
     const orgTree = document.getElementById('orgTree');
     const employeeCountSpan = document.getElementById('employeeCount');
     const themeToggle = document.getElementById('themeToggle');
-    const themeLabel = document.getElementById('themeLabel');
     const exportPdfBtn = document.getElementById('exportPdfBtn');
     const addEmployeeBtn = document.getElementById('addEmployeeBtn');
 
-    // Add modal
     const addModal = document.getElementById('addModal');
     const addPhotoPreview = document.getElementById('addPhotoPreview');
     const addPhotoBtn = document.getElementById('addPhotoBtn');
@@ -793,7 +845,6 @@
     const empPosition = document.getElementById('empPosition');
     const empContact = document.getElementById('empContact');
 
-    // Edit modal
     const editModal = document.getElementById('editModal');
     const editEmpId = document.getElementById('editEmpId');
     const editName = document.getElementById('editName');
@@ -806,22 +857,18 @@
     const cancelEditBtn = document.getElementById('cancelEditBtn');
     const saveEditBtn = document.getElementById('saveEditBtn');
 
-    // Temporary photo data for add modal
     let addTempPhoto = null;
-    // Temporary photo data for edit modal
     let editTempPhoto = null;
 
     // ============================================================
-    // 4. THEME TOGGLE
+    // 3. THEME
     // ============================================================
     function initTheme() {
         const saved = localStorage.getItem('wrapgo-theme');
         if (saved === 'dark') {
             document.body.classList.add('dark');
-            themeLabel.textContent = 'Light';
             themeToggle.innerHTML = '<i class="fas fa-sun"></i> <span id="themeLabel">Light</span>';
         } else {
-            themeLabel.textContent = 'Dark';
             themeToggle.innerHTML = '<i class="fas fa-moon"></i> <span id="themeLabel">Dark</span>';
         }
     }
@@ -838,7 +885,7 @@
     });
 
     // ============================================================
-    // 5. HELPER: ROLE CLASS
+    // 4. ROLE CLASS
     // ============================================================
     function getRoleClass(position) {
         const pos = position.toLowerCase();
@@ -852,17 +899,11 @@
     }
 
     // ============================================================
-    // 6. RENDER TREE
+    // 5. RENDER TREE
     // ============================================================
     function renderTree() {
-        // Group employees by position hierarchy
         const groups = {
-            supervisor: [],
-            chef: [],
-            commi: [],
-            barista: [],
-            waiter: [],
-            waitress: [],
+            supervisor: [], chef: [], commi: [], barista: [], waiter: [], waitress: [],
         };
 
         employees.forEach(emp => {
@@ -873,22 +914,17 @@
             else if (pos.includes('barista')) groups.barista.push(emp);
             else if (pos.includes('waitress')) groups.waitress.push(emp);
             else if (pos.includes('waiter')) groups.waiter.push(emp);
-            else groups.waiter.push(emp); // fallback
+            else groups.waiter.push(emp);
         });
 
         const levels = [];
-        // Level 1: Supervisors
         if (groups.supervisor.length) levels.push(groups.supervisor);
-        // Level 2: Chef / DCDP + Commi
         const kitchen = [...groups.chef, ...groups.commi];
         if (kitchen.length) levels.push(kitchen);
-        // Level 3: Baristas
         if (groups.barista.length) levels.push(groups.barista);
-        // Level 4: Waiters + Waitresses
         const service = [...groups.waiter, ...groups.waitress];
         if (service.length) levels.push(service);
 
-        // Build HTML
         let html = '';
         levels.forEach((levelEmployees, idx) => {
             html += `<div class="tree-level">`;
@@ -902,16 +938,10 @@
                 html += `
                     <div class="node ${roleClass} ${hasPhoto}" data-id="${emp.id}">
                         <div class="node-actions">
-                            <button class="edit-btn" title="Edit employee" data-id="${emp.id}">
-                                <i class="fas fa-pen"></i>
-                            </button>
-                            <button class="delete-btn danger" title="Remove employee" data-id="${emp.id}">
-                                <i class="fas fa-trash"></i>
-                            </button>
+                            <button class="edit-btn" title="Edit employee" data-id="${emp.id}"><i class="fas fa-pen"></i></button>
+                            <button class="delete-btn danger" title="Remove employee" data-id="${emp.id}"><i class="fas fa-trash"></i></button>
                         </div>
-                        <div class="avatar">
-                            ${avatarContent}
-                        </div>
+                        <div class="avatar">${avatarContent}</div>
                         <div class="name">${emp.name}</div>
                         <div class="position">${emp.position}</div>
                         <div class="contact"><i class="fas fa-phone-alt"></i> ${emp.contact}</div>
@@ -920,7 +950,6 @@
                 `;
             });
             html += `</div>`;
-            // Add vertical connector between levels (except after last)
             if (idx < levels.length - 1) {
                 html += `<div class="tree-level" style="margin-bottom: 1rem; min-height: 0;"></div>`;
             }
@@ -928,31 +957,22 @@
 
         orgTree.innerHTML = html;
         employeeCountSpan.textContent = employees.length;
-
-        // Attach event listeners to new buttons
         attachNodeListeners();
     }
 
-    // ============================================================
-    // 7. ATTACH NODE LISTENERS
-    // ============================================================
     function attachNodeListeners() {
-        // Edit buttons
         document.querySelectorAll('.edit-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const id = btn.dataset.id;
-                openEditModal(id);
+                openEditModal(btn.dataset.id);
             });
         });
 
-        // Delete buttons
         document.querySelectorAll('.delete-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 e.stopPropagation();
-                const id = btn.dataset.id;
                 if (confirm('Remove this employee from the directory?')) {
-                    employees = employees.filter(emp => emp.id !== id);
+                    employees = employees.filter(emp => emp.id !== btn.dataset.id);
                     renderTree();
                 }
             });
@@ -960,9 +980,9 @@
     }
 
     // ============================================================
-    // 8. ADD EMPLOYEE MODAL
+    // 6. ADD MODAL
     // ============================================================
-    function openAddModal() {
+    addEmployeeBtn.addEventListener('click', () => {
         addTempPhoto = null;
         empName.value = '';
         empPosition.value = 'Supervisor';
@@ -970,20 +990,12 @@
         addPhotoPreview.innerHTML = '<i class="fas fa-user"></i>';
         removeAddPhotoBtn.style.display = 'none';
         addModal.classList.add('active');
-    }
-
-    addEmployeeBtn.addEventListener('click', openAddModal);
-
-    cancelAddBtn.addEventListener('click', () => {
-        addModal.classList.remove('active');
     });
 
-    addModal.addEventListener('click', (e) => {
-        if (e.target === addModal) addModal.classList.remove('active');
-    });
+    cancelAddBtn.addEventListener('click', () => addModal.classList.remove('active'));
+    addModal.addEventListener('click', (e) => { if (e.target === addModal) addModal.classList.remove('active'); });
 
     addPhotoBtn.addEventListener('click', () => addPhotoInput.click());
-
     addPhotoInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (file) {
@@ -1008,24 +1020,14 @@
         const name = empName.value.trim();
         const position = empPosition.value;
         const contact = empContact.value.trim();
-        if (!name || !contact) {
-            alert('Please enter a name and contact number.');
-            return;
-        }
-        const newEmp = {
-            id: 'emp-' + nextId++,
-            name,
-            position,
-            contact,
-            photo: addTempPhoto,
-        };
-        employees.push(newEmp);
+        if (!name || !contact) { alert('Please enter a name and contact number.'); return; }
+        employees.push({ id: 'emp-' + nextId++, name, position, contact, photo: addTempPhoto });
         renderTree();
         addModal.classList.remove('active');
     });
 
     // ============================================================
-    // 9. EDIT EMPLOYEE MODAL
+    // 7. EDIT MODAL
     // ============================================================
     function openEditModal(id) {
         const emp = employees.find(e => e.id === id);
@@ -1048,16 +1050,10 @@
         editModal.classList.add('active');
     }
 
-    cancelEditBtn.addEventListener('click', () => {
-        editModal.classList.remove('active');
-    });
-
-    editModal.addEventListener('click', (e) => {
-        if (e.target === editModal) editModal.classList.remove('active');
-    });
+    cancelEditBtn.addEventListener('click', () => editModal.classList.remove('active'));
+    editModal.addEventListener('click', (e) => { if (e.target === editModal) editModal.classList.remove('active'); });
 
     editPhotoBtn.addEventListener('click', () => editPhotoInput.click());
-
     editPhotoInput.addEventListener('change', (e) => {
         const file = e.target.files[0];
         if (file) {
@@ -1083,10 +1079,7 @@
         const name = editName.value.trim();
         const position = editPosition.value;
         const contact = editContact.value.trim();
-        if (!name || !contact) {
-            alert('Please enter a name and contact number.');
-            return;
-        }
+        if (!name || !contact) { alert('Please enter a name and contact number.'); return; }
         const emp = employees.find(e => e.id === id);
         if (emp) {
             emp.name = name;
@@ -1099,13 +1092,13 @@
     });
 
     // ============================================================
-    // 10. PDF EXPORT
+    // 8. PDF EXPORT
     // ============================================================
     exportPdfBtn.addEventListener('click', () => {
         const element = document.getElementById('boardWrapper');
         const opt = {
             margin: [0.5, 0.5, 0.5, 0.5],
-            filename: 'wrapgo-westwalk-org-tree.pdf',
+            filename: (storeNameText.textContent.trim() || 'org-tree').toLowerCase().replace(/[^a-z0-9]+/g, '-') + '-org-tree.pdf',
             image: { type: 'jpeg', quality: 0.98 },
             html2canvas: { scale: 2, useCORS: true, backgroundColor: document.body.classList.contains('dark') ? '#1a1e26' : '#f4f7fc' },
             jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' }
@@ -1114,7 +1107,7 @@
     });
 
     // ============================================================
-    // 11. INIT
+    // 9. INIT
     // ============================================================
     initTheme();
     renderTree();
